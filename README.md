@@ -119,7 +119,7 @@ use Spatie\Fork\Fork;
 
  Fork::new()
     ->before(
-        parent: fn() => echo 'this runs in the parent task'
+        parent: fn() => print 'this runs in the parent task'
     )
     ->run(
         fn () => User::find(1)->someLongRunningFunction(),
@@ -134,8 +134,8 @@ use Spatie\Fork\Fork;
 
 Fork::new()
     ->before(
-        child: fn() => echo 'this runs in the child task',
-        parent: fn() => echo 'this runs in the parent task',
+        child: fn() => print 'this runs in the child task',
+        parent: fn() => print 'this runs in the parent task',
     )
     ->run(
         fn () => User::find(1)->someLongRunningFunction(),
@@ -195,8 +195,8 @@ The output is also available in the `after` callbacks, which are called whenever
 ```php
 $results = Fork::new()
     ->after(
-        child: fn (int $i) => echo $i, // 1, 2 and 3
-        parent: fn (int $i) => echo $i, // 1, 2 and 3
+        child: fn (int $i) => print $i, // 1, 2 and 3
+        parent: fn (int $i) => print $i, // 1, 2 and 3
     )
     ->run(
         fn () => 1,
